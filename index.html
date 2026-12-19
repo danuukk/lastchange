@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мелеузовский район — геопортал</title>
+<meta name="description" content="Интерактивная ГИС-карта Мелеузовского района с данными дистанционного зондирования, рельефом и инструментами картографирования.">
+<link rel="stylesheet" href="assets/vendor/leaflet.css">
+<!-- Шаблон №6: Roboto, тёмные панели и бирюзовые активные кнопки -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" id="homeBrand" title="Показать район"><span><b>Геопортал Мелеуз</b><small>Республика Башкортостан</small></span></button>
+  <nav class="topnav">
+    <button class="navbtn primary" id="sagaBtn"><span class="tinyicon">▦</span> SAGA GIS</button>
+    <button class="navbtn" id="aboutBtn">О проекте</button>
+    <button class="navbtn" id="geologyNav" aria-pressed="true">Геология</button>
+    <a class="navbtn external" href="https://ru.wikipedia.org/wiki/Мелеузовский_район" target="_blank" rel="noopener">Википедия</a>
+    <button class="iconbtn" id="fullscreenBtn" title="Полноэкранный режим" aria-label="Полноэкранный режим">⛶</button>
+  </nav>
+</header>
+<main class="workspace">
+<aside class="sidebar" id="sidebar">
+ <div class="sidehead">
+  <button id="sidebarClose" class="sidebar-close" title="Свернуть панель" aria-label="Свернуть панель">×</button>
+  <h1>Мелеузовский район</h1>
+  <div class="district-meta"><span id="districtArea">Площадь района —</span><button class="textbtn" id="fitDistrict">Показать</button></div>
+ </div>
+ <div class="side-content">
+  <section class="section original-section">
+   <div class="section-head"><h2>Исходные слои</h2><span class="count" id="sourceCount">3 / 4</span></div>
+   <div id="sourceLayers" class="source-list"></div>
+   <div id="geologyOpacityRow">
+    <label class="range-label" for="geologyOpacity">Прозрачность геологии <output id="geologyOpacityVal">92%</output></label>
+    <input id="geologyOpacity" type="range" min="0" max="100" value="92">
+   </div>
+   <p class="source-note">Геология — ваш GeoTIFF; исходные векторы — OpenStreetMap.</p>
+  </section>
+  <section class="section">
+   <div class="section-head"><h2>Растровые слои</h2><span id="layerCount" class="count">0 / 7</span></div>
+   <div class="boundary-card"><label class="checkrow"><input type="checkbox" id="districtToggle" checked><span class="border-sample"></span><span><strong>Граница района</strong><small>OpenStreetMap</small></span></label><button class="square" id="boundaryFit" title="Показать границу" aria-label="Показать границу">⌖</button></div>
+   <div id="layers" class="layer-list"><div class="loading">Загрузка слоёв…</div></div>
+   <label class="upload" for="fileInput"><span class="upload-ico">＋</span><span><b>Добавить GeoTIFF</b><small>.tif, .tiff с геопривязкой</small></span></label>
+   <input id="fileInput" type="file" accept=".tif,.tiff,image/tiff" multiple hidden>
+   <div id="uploadStatus" role="status" class="small-status"></div>
+  </section>
+  <section class="section inspector" id="inspector">
+    <div class="section-head"><h2>GeoTIFF Viewer</h2><button class="textbtn" id="clearLayers" title="Выключить все растры">Снять все</button></div>
+    <p class="selected-file" id="selectedFile">Выберите слой</p>
+    <p class="muted" id="rasterDetails">Сведения о выбранном снимке</p>
+    <label class="range-label" for="opacity">Прозрачность <output id="opacityValue">90%</output></label>
+    <input id="opacity" type="range" min="0" max="100" value="90" disabled>
+    <div class="inspect-actions"><button class="secondary" id="goSelected" disabled>Область снимка</button><a class="secondary disabled" id="downloadSelected" aria-disabled="true" download>GeoTIFF</a></div>
+  </section>
+  <section class="section">
+    <details id="paletteDetails">
+      <summary>Оформление полигонов</summary>
+      <label class="field-label">Класс объекта<select id="polygonClass"><option value="A">A — лес</option><option value="B">B — луг</option><option value="C">C — водоём</option><option value="D">D — пашня</option><option value="X">Без класса</option></select></label>
+      <div class="color-fields"><label>Заливка<input id="fillColor" type="color" value="#53875f"></label><label>Граница<input id="strokeColor" type="color" value="#1f583d"></label></div>
+      <label class="range-label">Прозрачность заливки <output id="fillOpacityVal">40%</output></label><input id="fillOpacity" type="range" min="0" max="100" value="40">
+      <label class="range-label">Толщина контура <output id="strokeWidthVal">2 px</output></label><input id="strokeWidth" type="range" min="1" max="10" value="2">
+      <button class="secondary wide" id="resetPalette">Сбросить цвета</button>
+    </details>
+  </section>
+  <section class="section bottom-section">
+    <div class="section-head"><h2>Векторные слои</h2><span class="count" id="featureCount">0</span></div>
+    <div id="features" class="feature-list"><p class="muted">Добавьте точку, линию или полигон на карте.</p></div>
+    <button class="secondary wide" id="exportVectors">Скачать GeoJSON</button>
+    <label class="secondary wide import-label" for="importVectors">Импорт GeoJSON</label><input type="file" accept=".geojson,.json,application/geo+json" id="importVectors" hidden>
+  </section>
+ </div>
+ <footer class="sidefoot">Картографическая основа © OpenStreetMap</footer>
+</aside>
+<section class="map-area" aria-label="Интерактивная карта">
+ <div class="map-top">
+  <div class="toolbar" aria-label="Инструменты рисования">
+    <button id="panelToggle" class="tool panel-toggle" title="Показать или скрыть слои" aria-expanded="true">☰ Слои</button>
+    <button class="tool maptools active" id="panTool" title="Перемещение"><span class="toolsymbol">✥</span><span>Карта</span></button>
+    <span class="sep"></span>
+    <button class="tool maptools" id="pointTool" title="Нарисовать точку"><span class="toolsymbol point-symbol"></span>Рис. точку</button>
+    <button class="tool maptools" id="lineTool" title="Нарисовать линию"><span class="toolsymbol">╱</span>Рис. линию</button>
+    <button class="tool maptools" id="polygonTool" title="Нарисовать полигон"><span class="toolsymbol">⬠</span>Рис. полигон</button>
+    <button class="tool" id="finishTool" hidden>✓ Готово</button>
+    <button class="tool" id="cancelTool" hidden>Отмена</button>
+    <span class="sep"></span>
+    <button class="tool" id="labelsTool" aria-pressed="false">Подписи</button>
+    <button class="tool" id="symbolsTool" aria-pressed="false">Знаки ★/┅</button>
+    <button class="tool danger" id="clearVectors" title="Очистить нарисованные объекты">Очистить</button>
+  </div>
+  <div class="toolbar source-toolbar" aria-label="Показать исходные данные">
+    <span class="source-toolbar-label">Исходные:</span>
+    <button class="tool source-tool" data-source="geology" aria-pressed="true"><i class="source-key geology-key"></i>Геология</button>
+    <button class="tool source-tool" data-source="points" aria-pressed="true"><i class="source-key points-key"></i>Точки</button>
+    <button class="tool source-tool" data-source="lines" aria-pressed="true"><i class="source-key lines-key"></i>Линии</button>
+    <button class="tool source-tool" data-source="polygons" aria-pressed="false"><i class="source-key polygons-key"></i>Полигоны</button>
+  </div>
+  <div class="map-mode" aria-label="Вид карты">
+   <div class="segmented"><button data-mode="map" class="mode active">Карта</button><button data-mode="satellite" class="mode">Спутник</button><button data-mode="elevation" class="mode">Высотная</button><button data-mode="heat" class="mode">Тепловая</button></div>
+   <div class="view-actions"><button class="tool" id="brightnessTool" aria-pressed="false" title="Изменить яркость растров">Яркость +</button><button class="tool" id="contrastTool" aria-pressed="false">Контраст</button><button class="tool" id="gridTool" aria-pressed="false">Сетка</button></div>
+  </div>
+ </div>
+ <div id="map"></div>
+ <div id="drawHint" class="map-hint" hidden></div>
+ <div class="map-location" id="locationBadge"><div><b id="locationTitle">Мелеузовский район</b><small id="locationSub">Республика Башкортостан</small></div></div>
+ <div class="map-side-buttons"><button id="mapHome" title="Вернуться к району" aria-label="Вернуться к району">⌖</button><button id="gridFit" title="Область выбранного слоя" aria-label="Область выбранного слоя">▣</button></div>
+ <div class="legend" id="legend">
+  <button class="legend-title" id="legendToggle" aria-expanded="true">Легенда <span>▾</span></button>
+  <div id="legendBody">
+    <div class="legend-row"><i class="legend-boundary"></i> Граница района</div>
+    <div id="sourceLegend"></div>
+    <div class="legend-subtitle" id="legendRasterTitle">Тематические слои</div>
+    <div id="rasterLegend" class="raster-legend"><small>Выберите слой на панели.</small></div>
+    <div class="legend-subtitle">Ручная оцифровка</div>
+    <div class="legend-classes"><span><i style="background:#53875f"></i>A — лес</span><span><i style="background:#adc76e"></i>B — луг</span><span><i style="background:#4299d5"></i>C — водоём</span><span><i style="background:#d6a86f"></i>D — пашня</span></div>
+    <div class="legend-row"><i class="legend-point"></i> Точки <i class="legend-line"></i> Линии</div>
+  </div>
+ </div>
+ <div class="map-bottom"><span id="coordinates">Координаты: наведите на карту</span><span id="pixelValue"></span><span id="mapScale">Масштаб —</span></div>
+ <div class="toast" id="toast" role="status" hidden></div>
+</section>
+</main>
+<dialog id="sagaDialog" class="dialog">
+ <div class="dialog-header"><div><div class="overline">КАТАЛОГ ГЕОДАННЫХ</div><h2>SAGA GIS</h2><p>Выберите слои и настройте прозрачность.</p></div><button id="sagaClose" class="close" aria-label="Закрыть">×</button></div>
+ <div class="saga-head"><span>Слой</span><span>Прозрачность</span></div>
+ <div id="sagaList" class="saga-list"></div>
+ <div class="dialog-actions"><button class="secondary" id="sagaNone">Убрать всё</button><button class="primary" id="sagaApply">Добавить на карту</button></div>
+</dialog>
+<dialog id="aboutDialog" class="dialog about">
+ <div class="dialog-header"><div><div class="overline">О ПРОЕКТЕ</div><h2>Геопортал Мелеузовского района</h2></div><button class="close" id="aboutClose" aria-label="Закрыть">×</button></div>
+ <p>Учебная интерактивная карта для просмотра данных дистанционного зондирования и работы с геопривязанными изображениями.</p>
+ <h3>Источники и геопривязка</h3>
+ <ul><li>Граница района — предоставленный файл district(1).geojson, <a href="https://www.openstreetmap.org/relation/398535" target="_blank" rel="noopener">OpenStreetMap, отношение 398535</a> (ODbL).</li><li>Исходная геологическая карта geology2(1).tif сохранена с цветами и индексами. Отдельная легенда не предоставлена.</li><li>Готовые векторные слои OpenStreetMap: административные центры поселений, фрагменты русел водотоков, границы 17 поселений. Ручная оцифровка хранится отдельно.</li><li>Шесть GeoTIFF предоставлены пользователем. Для веб-просмотра выполнено перепроецирование в Web Mercator; оригиналы доступны для скачивания.</li><li>Umbra — фрагмент SAR GEC, Сентерфилд, штат Юта (США), 13.11.2023, <a href="https://registry.opendata.aws/umbra-open-data/" target="_blank" rel="noopener">Umbra Open Data, CC BY 4.0</a>. Детальный снимок — Айова, США. Их реальные координаты сохранены; кнопка области снимка переносит к ним.</li><li>NDVI и SRTM содержат готовые цветные изображения, а не числовые поля индекса или высот. Тепловой режим показывает плотность точек, а не температуру Земли.</li></ul>
+ <h3>Работа с картой</h3><p>Включайте и выключайте геологию, исходные точки, линии и полигоны отдельными кнопками. Растры и ручная оцифровка управляются независимо. Исходные GeoJSON и GeoTIFF доступны на панели слоёв.</p>
+ <p class="muted">Каталог SAGA GIS — интерфейс выбора растров и векторов и настройки отображения, а не запуск настольной программы SAGA GIS.</p>
+ <div class="dialog-actions"><button class="primary" id="aboutOK">Вернуться к карте</button></div>
+</dialog>
+<script src="assets/vendor/leaflet.js"></script>
+<script src="assets/vendor/proj4.js"></script>
+<script src="assets/vendor/georaster.js"></script>
+<script src="assets/vendor/georaster-layer.js"></script>
+<script src="assets/vendor/leaflet-heat.js"></script>
+<script src="app.js" defer></script>
+</body></html>

@@ -1,0 +1,286 @@
+{
+  "district": {
+    "name": "Мелеузовский район",
+    "area": 3287.2,
+    "bbox": [
+      [
+        52.8095009,
+        55.5501722
+      ],
+      [
+        53.3933887,
+        56.8969916
+      ]
+    ]
+  },
+  "layers": [
+    {
+      "id": "geology",
+      "file": "geology2(1).tif",
+      "title": "Геология",
+      "description": "Цветовая геологическая карта с исходными индексами",
+      "kind": "geology",
+      "opacity": 92,
+      "bounds": [
+        [
+          52.80961760207809,
+          55.55035776873725
+        ],
+        [
+          53.39313997277156,
+          56.896866357950614
+        ]
+      ],
+      "mercatorBounds": [
+        6183837.5402,
+        6947859.6793,
+        6333730.1907,
+        7056051.8576
+      ],
+      "preview": "assets/rasters/geology.png",
+      "thumb": "assets/rasters/geology-thumb.png",
+      "source": "assets/rasters/geology.tif",
+      "scalar": null,
+      "stats": null,
+      "region": "Башкортостан",
+      "coverage": 3280.32,
+      "size": [
+        1000,
+        600
+      ],
+      "bands": 4,
+      "crs": "WGS 84 / Pseudo-Mercator",
+      "bytes": 2402191
+    },
+    {
+      "id": "srtm",
+      "file": "Srtm2(1).tif",
+      "title": "Рельеф SRTM",
+      "description": "Цветовая визуализация рельефа",
+      "kind": "elevation_rgb",
+      "opacity": 85,
+      "bounds": [
+        [
+          51.999795249347734,
+          54.999722222
+        ],
+        [
+          53.000138889000006,
+          56.00063635526621
+        ]
+      ],
+      "mercatorBounds": [
+        6122541.071524533,
+        6800088.432938053,
+        6233962.323167518,
+        6983023.611136993
+      ],
+      "preview": "assets/rasters/srtm.png",
+      "thumb": "assets/rasters/srtm-thumb.png",
+      "source": "assets/rasters/srtm.tif",
+      "scalar": null,
+      "stats": null,
+      "region": "Башкортостан",
+      "coverage": 321.64,
+      "size": [
+        900,
+        1800
+      ],
+      "bands": 4,
+      "crs": "WGS 84",
+      "bytes": 2035155
+    },
+    {
+      "id": "ndvi",
+      "file": "ndvi(1).tif",
+      "title": "Индекс NDVI",
+      "description": "Готовая цветовая визуализация NDVI",
+      "kind": "ndvi",
+      "opacity": 85,
+      "bounds": [
+        [
+          52.8096203085787,
+          55.550440635
+        ],
+        [
+          53.39295820599999,
+          56.89608048054201
+        ]
+      ],
+      "mercatorBounds": [
+        6183846.764830173,
+        6947860.177734282,
+        6333642.707227048,
+        7056017.925973382
+      ],
+      "preview": "assets/rasters/ndvi.png",
+      "thumb": "assets/rasters/ndvi-thumb.png",
+      "source": "assets/rasters/ndvi.tif",
+      "scalar": null,
+      "stats": null,
+      "region": "Башкортостан",
+      "coverage": 1719.12,
+      "size": [
+        700,
+        200
+      ],
+      "bands": 4,
+      "crs": "WGS 84",
+      "bytes": 560994
+    },
+    {
+      "id": "umbra",
+      "file": "Umbra_Centerfield_2023-11-13.tif",
+      "title": "Радар Umbra",
+      "description": "Радиолокационный GEC, фрагмент 1600 × 1600",
+      "kind": "sar",
+      "opacity": 90,
+      "bounds": [
+        [
+          39.06948132313041,
+          -111.83350104190136
+        ],
+        [
+          39.09054403275284,
+          -111.80648758815778
+        ]
+      ],
+      "mercatorBounds": [
+        -12449248.389613489,
+        4731629.068352231,
+        -12446241.265698187,
+        4734649.539466446
+      ],
+      "preview": "assets/rasters/umbra.png",
+      "thumb": "assets/rasters/umbra-thumb.png",
+      "source": "assets/rasters/umbra.tif",
+      "scalar": null,
+      "stats": null,
+      "region": "Сентерфилд, Юта, США",
+      "coverage": 0,
+      "size": [
+        1600,
+        1600
+      ],
+      "bands": 1,
+      "crs": "WGS 84 / UTM zone 12N",
+      "bytes": 2017918,
+      "attribution": "© Umbra, CC BY 4.0",
+      "sourceURL": "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Centerfield%2C%20Utah/0819f167-023d-48ca-9344-04b67fdae04d/2023-11-13-04-20-15_UMBRA-05/2023-11-13-04-20-15_UMBRA-05_GEC.tif"
+    },
+    {
+      "id": "sentinel",
+      "file": "sentinal22(1).tif",
+      "title": "Sentinel-2",
+      "description": "Спутниковое изображение RGB",
+      "kind": "rgb",
+      "opacity": 95,
+      "bounds": [
+        [
+          52.8096203085787,
+          55.550440635
+        ],
+        [
+          53.39295820599999,
+          56.89608048054201
+        ]
+      ],
+      "mercatorBounds": [
+        6183846.764830173,
+        6947860.177734282,
+        6333642.707227048,
+        7056017.925973382
+      ],
+      "preview": "assets/rasters/sentinel.png",
+      "thumb": "assets/rasters/sentinel-thumb.png",
+      "source": "assets/rasters/sentinel.tif",
+      "scalar": null,
+      "stats": null,
+      "region": "Башкортостан",
+      "coverage": 1719.12,
+      "size": [
+        700,
+        200
+      ],
+      "bands": 4,
+      "crs": "WGS 84",
+      "bytes": 560994
+    },
+    {
+      "id": "landsat",
+      "file": "landsat11(1).tif",
+      "title": "Landsat",
+      "description": "Цветовой композит",
+      "kind": "rgb",
+      "opacity": 90,
+      "bounds": [
+        [
+          51.99082230171316,
+          54.89656548509349
+        ],
+        [
+          54.18595624018943,
+          58.563636941682304
+        ]
+      ],
+      "mercatorBounds": [
+        6111057.716100205,
+        6798466.178921557,
+        6519274.243350219,
+        7205453.138318408
+      ],
+      "preview": "assets/rasters/landsat.png",
+      "thumb": "assets/rasters/landsat-thumb.png",
+      "source": "assets/rasters/landsat.tif",
+      "scalar": null,
+      "stats": null,
+      "region": "Башкортостан",
+      "coverage": 3280.27,
+      "size": [
+        600,
+        700
+      ],
+      "bands": 4,
+      "crs": "WGS 84 / UTM zone 40N",
+      "bytes": 870227
+    },
+    {
+      "id": "detail",
+      "file": "detail(1).tif",
+      "title": "Детальный снимок",
+      "description": "Высокодетальное цветное изображение",
+      "kind": "rgb",
+      "opacity": 95,
+      "bounds": [
+        [
+          42.50673306134807,
+          -90.81000566444226
+        ],
+        [
+          42.51480791061391,
+          -90.79414810987187
+        ]
+      ],
+      "mercatorBounds": [
+        -10108923.5895,
+        5237190.4452,
+        -10107158.3346,
+        5238409.8547
+      ],
+      "preview": "assets/rasters/detail.png",
+      "thumb": "assets/rasters/detail-thumb.png",
+      "source": "assets/rasters/detail.tif",
+      "scalar": null,
+      "stats": null,
+      "region": "Айова, США",
+      "coverage": 0,
+      "size": [
+        1000,
+        800
+      ],
+      "bands": 4,
+      "crs": "WGS 84 / Pseudo-Mercator",
+      "bytes": 3202791
+    }
+  ]
+}

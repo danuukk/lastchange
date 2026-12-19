@@ -1,0 +1,14 @@
+{
+  "key": "sar-data/tasks/Centerfield, Utah/0819f167-023d-48ca-9344-04b67fdae04d/2023-11-13-04-20-15_UMBRA-05/2023-11-13-04-20-15_UMBRA-05_GEC.tif",
+  "size": 22284730,
+  "url": "https://umbra-open-data-catalog.s3.us-west-2.amazonaws.com/sar-data/tasks/Centerfield%2C%20Utah/0819f167-023d-48ca-9344-04b67fdae04d/2023-11-13-04-20-15_UMBRA-05/2023-11-13-04-20-15_UMBRA-05_GEC.tif",
+  "license": "CC BY 4.0",
+  "location": "Centerfield, Utah, USA",
+  "crop_srcwin": [
+    1135,
+    1135,
+    1600,
+    1600
+  ],
+  "accessed": "2026-12-19"
+}
